@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CTA 多因子看板 · 加密 & 美股</title>
+  <meta name="description" content="加密与美股的多因子、多周期多空信号静态看板：趋势 / 动量 / 均值回归 / 波动 / 量能，19 个因子 × 4 个周期，纯静态页面。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M6 22l6-7 5 3.5L25 9' fill='none' stroke='%2334d399' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M6 22l6-7 5 3.5L25 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>CTA 多因子看板</h1>
+          <p>Trend · Momentum · Mean-Reversion · Volatility · Volume</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="updated-at" class="updated">加载中…</span>
+        <button id="refresh-btn" class="btn btn-primary" type="button">
+          <svg class="ico-refresh" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          立即刷新
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="panel watch-panel" aria-label="自选列表">
+      <div class="watch-controls">
+        <div class="tabs" id="filter-tabs" role="tablist" aria-label="分类筛选"></div>
+        <form id="add-form" class="add-form" autocomplete="off">
+          <select id="add-kind" class="select" aria-label="标的类型">
+            <option value="crypto">加密</option>
+            <option value="equity">美股</option>
+          </select>
+          <input id="add-input" class="input" type="text" placeholder="添加代码：PEPE / SOL / MSFT" maxlength="16" aria-label="添加自选代码" spellcheck="false" />
+          <button type="submit" class="btn">添加</button>
+        </form>
+      </div>
+      <div id="watchlist" class="chips"></div>
+    </section>
+
+    <section class="panel overview-panel" aria-label="自选总览">
+      <div class="section-head">
+        <div>
+          <h2>自选总览</h2>
+          <p class="section-sub">按日线综合多头概率降序 · 点击卡片切换下方矩阵</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-item"><i class="dot dot-long"></i>≥ 65% 偏多</span>
+          <span class="legend-item"><i class="dot dot-mid"></i>35% – 65% 中性</span>
+          <span class="legend-item"><i class="dot dot-short"></i>≤ 35% 偏空</span>
+        </div>
+      </div>
+      <div id="overview" class="overview-grid"></div>
+    </section>
+
+    <section class="panel matrix-panel" aria-label="因子矩阵">
+      <div class="section-head matrix-head">
+        <div class="symbol-head">
+          <h2 id="matrix-title">—</h2>
+          <span id="matrix-kind" class="kind-badge"></span>
+          <span id="matrix-meta" class="matrix-meta"></span>
+        </div>
+        <div class="grad-legend" aria-hidden="true">
+          <span>空 −1</span>
+          <i class="grad grad-short"></i><i class="grad grad-flat"></i><i class="grad grad-long"></i>
+          <span>+1 多</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix" id="matrix"></table>
+      </div>
+      <p class="footnote">颜色深浅表示信号强度（|signal| 越接近 1 越深，接近 0 为中性灰）。点击<b>因子名称</b>可查看定义、文献与样本命中率；点击<b>分组名</b>可收起该组。移动端可左右滑动查看各周期。</p>
+    </section>
+
+    <section class="disclaimer">
+      <p><b>算法口径</b>：每个因子输出 −1（空）~ +1（多）的信号 → 类别内等权平均 → 五大类等权汇总 → 乘分散乘数 min(2.5, √(N/(1+(N−1)×0.35))) → 封顶 ±1 得 S；综合多头概率 = 1/(1+e<sup>−3S</sup>)。该数值是<b>因子投票的映射</b>，不是未来涨跌胜率。</p>
+      <p><b>数据来源</b>：加密行情在页面运行时直连 Binance 公共行情接口（备用 Gate.io），失败自动切换数据源；美股行情由 GitHub Actions 每小时（第 17 分）预取 Yahoo Finance 并作为静态 JSON 随站发布，存在小时级延迟。本站仅供信息展示与学习研究，不构成任何投资建议。</p>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

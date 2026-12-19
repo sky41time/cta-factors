@@ -1,0 +1,15 @@
+{
+  "name": "cta-factors",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CTA 多因子看板 — 加密与美股的多因子、多周期多空信号静态看板（Vite-free，零依赖）",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "fetch-equities": "node scripts/fetch-equities.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
