@@ -56,9 +56,10 @@ jobs:
 
       - name: Stage site
         run: |
-          mkdir -p _site
-          cp -r index.html assets src data _site/
-          ls -la _site
+          rm -rf _site && mkdir -p _site/data
+          cp -r index.html assets src _site/
+          if [ -d data ]; then cp -r data/. _site/data/; fi
+          ls -la _site _site/data
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
