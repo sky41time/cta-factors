@@ -1,0 +1,95 @@
+{
+  "updatedAt": "2026-12-19T18:45:14.241Z",
+  "symbols": [
+    {
+      "symbol": "AAPL",
+      "updatedAt": "2026-12-19T18:45:09.988Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "updatedAt": "2026-12-19T18:45:11.921Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "GOOGL",
+      "updatedAt": "2026-12-19T18:45:12.864Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "META",
+      "updatedAt": "2026-12-19T18:45:12.392Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "updatedAt": "2026-12-19T18:45:11.436Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "updatedAt": "2026-12-19T18:45:10.474Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "QQQ",
+      "updatedAt": "2026-12-19T18:45:13.817Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "SPY",
+      "updatedAt": "2026-12-19T18:45:13.338Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    },
+    {
+      "symbol": "TSLA",
+      "updatedAt": "2026-12-19T18:45:10.962Z",
+      "timeframes": [
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ]
+    }
+  ]
+}
