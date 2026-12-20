@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-20T06:16:37.308Z",
+  "updatedAt": "2026-12-20T12:27:45.915Z",
   "symbols": [
     {
       "symbol": "AAPL",
-      "updatedAt": "2026-12-20T06:16:32.811Z",
+      "updatedAt": "2026-12-20T12:27:41.628Z",
       "timeframes": [
         "15m",
         "1h",
@@ -13,7 +13,7 @@
     },
     {
       "symbol": "AMZN",
-      "updatedAt": "2026-12-20T06:16:34.852Z",
+      "updatedAt": "2026-12-20T12:27:43.622Z",
       "timeframes": [
         "15m",
         "1h",
@@ -23,7 +23,7 @@
     },
     {
       "symbol": "GOOGL",
-      "updatedAt": "2026-12-20T06:16:35.872Z",
+      "updatedAt": "2026-12-20T12:27:44.555Z",
       "timeframes": [
         "15m",
         "1h",
@@ -33,7 +33,7 @@
     },
     {
       "symbol": "META",
-      "updatedAt": "2026-12-20T06:16:35.363Z",
+      "updatedAt": "2026-12-20T12:27:44.085Z",
       "timeframes": [
         "15m",
         "1h",
@@ -43,7 +43,7 @@
     },
     {
       "symbol": "MSFT",
-      "updatedAt": "2026-12-20T06:16:34.343Z",
+      "updatedAt": "2026-12-20T12:27:43.115Z",
       "timeframes": [
         "15m",
         "1h",
@@ -53,7 +53,7 @@
     },
     {
       "symbol": "NVDA",
-      "updatedAt": "2026-12-20T06:16:33.326Z",
+      "updatedAt": "2026-12-20T12:27:42.119Z",
       "timeframes": [
         "15m",
         "1h",
@@ -63,7 +63,7 @@
     },
     {
       "symbol": "QQQ",
-      "updatedAt": "2026-12-20T06:16:36.894Z",
+      "updatedAt": "2026-12-20T12:27:45.500Z",
       "timeframes": [
         "15m",
         "1h",
@@ -73,7 +73,7 @@
     },
     {
       "symbol": "SPY",
-      "updatedAt": "2026-12-20T06:16:36.386Z",
+      "updatedAt": "2026-12-20T12:27:45.026Z",
       "timeframes": [
         "15m",
         "1h",
@@ -83,7 +83,7 @@
     },
     {
       "symbol": "TSLA",
-      "updatedAt": "2026-12-20T06:16:33.831Z",
+      "updatedAt": "2026-12-20T12:27:42.625Z",
       "timeframes": [
         "15m",
         "1h",
